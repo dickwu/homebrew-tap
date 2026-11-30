@@ -1,14 +1,23 @@
+# FROZEN. This is the file for Formula/git-strata.rb in dickwu/homebrew-tap after the
+# last release that shipped a standalone CLI tarball (0.3.3). Release CI never renders
+# or uploads it (scripts/release/render-tap.sh writes only the cask). It is kept here for
+# review and as the source for the one-time tap commit and the later disable! commit;
+# see docs/release.md ("Frozen formula").
+#
+# sha256 is the v0.3.3 aarch64-apple-darwin tarball (v0.3.3 SHA256SUMS.txt); the
+# deprecation date is the ship date of the first app-only release (0.3.4).
+# Do not bump the url or version on later releases. About six months after the
+# deprecation date, replace `deprecate!` with `disable!` (same arguments) in its own commit.
 class GitStrata < Formula
-  desc "Per-session APFS workspaces over shared git base snapshots"
+  desc "Per-session APFS workspaces over git base snapshots (deprecated)"
   homepage "https://github.com/dickwu/git-strata"
   url "https://github.com/dickwu/git-strata/releases/download/v0.3.3/git-strata-0.3.3-aarch64-apple-darwin.tar.gz"
   sha256 "0236b0e88601a62650e07737aa6e1d1ec3e79a32678f5a2e26cab86b4b0b7ada"
   license any_of: ["MIT", "Apache-2.0"]
 
-  livecheck do
-    url :stable
-    strategy :github_latest
-  end
+  deprecate! date:             "2026-11-30",
+             because:          "is no longer shipped as a standalone CLI; the desktop app bundles it",
+             replacement_cask: "dickwu/tap/git-strata-desktop"
 
   depends_on arch: :arm64
   depends_on macos: :ventura
@@ -23,68 +32,33 @@ class GitStrata < Formula
   # daemons would contend for the same socket and lock.
   def caveats
     <<~EOS
-      If the Daemon panel confirms that the LaunchAgent now runs git-stratad
-      from GIT STRATA.app, keep agents idle and remove this formula with
-      `brew uninstall dickwu/tap/git-strata`. Keep the daemon running and leave
-      ~/Library/LaunchAgents/com.gwd.git-stratad.plist in place. Immediately
-      choose Install command-line tool in the app before agents resume.
+      This formula is frozen at 0.3.3 and will not be updated. Do not use it for
+      new installs; the desktop app bundles git-strata and git-stratad.
 
-      If you use the desktop app and the LaunchAgent still runs the formula's
-      daemon, mark the formula as installed on request before the cask upgrade.
+        brew install --cask dickwu/tap/git-strata-desktop
 
-        brew tab --installed-on-request dickwu/tap/git-strata
+      The cask links both commands onto your PATH. If this formula is still
+      installed, the commands stay at 0.3.3 while the app and daemon move on.
 
-      Follow the transition steps in the 0.3.0 release notes.
-        https://github.com/dickwu/git-strata/blob/main/docs/release-notes/v0.3.0.md#move-an-existing-desktop-installation
+      If the LaunchAgent com.gwd.git-stratad still runs this formula's daemon,
+      choose Move the daemon into the app in the Daemon panel first. A headless
+      install without the app window follows the README (CLI-only or headless).
+        https://github.com/dickwu/git-strata#readme
 
-      For an existing CLI-only or headless installation, skip first-time setup.
-      Once daemon work is idle, restart the agent after
-      `brew upgrade dickwu/tap/git-strata`.
+      Once the Daemon panel shows that the LaunchAgent runs the bundled daemon,
+      keep agents idle and keep the daemon running. Leave the plist
+      ~/Library/LaunchAgents/com.gwd.git-stratad.plist in place and run:
 
-        launchctl kickstart -k gui/$(id -u)/com.gwd.git-stratad
+        brew uninstall dickwu/tap/git-strata
+        brew reinstall --cask dickwu/tap/git-strata-desktop
 
-      Check `git-strata daemon status`, then run `npx skills update git-strata -g`.
-
-      The daemon runs as the per-user LaunchAgent com.gwd.git-stratad.
-      Do not use `brew services` for it. On first-time CLI-only or headless
-      setup, create only missing files. The plist uses the stable opt path.
-
-        agent_dir="$HOME/Library/LaunchAgents"
-        config_dir="$HOME/Library/Application Support/git-strata"
-        plist="$agent_dir/com.gwd.git-stratad.plist"
-        config="$config_dir/config.toml"
-        if [ ! -e "$plist" ] && [ ! -L "$plist" ]; then
-          mkdir -p "$agent_dir" &&
-            t=$(mktemp "$agent_dir/.git-stratad.XXXXXX") &&
-            "#{opt_bin}/git-stratad" --print-plist "#{opt_bin}/git-stratad" > "$t" &&
-            mv -n "$t" "$plist"
-        fi
-        if [ ! -e "$config" ] && [ ! -L "$config" ]; then
-          mkdir -p "$config_dir" &&
-            cp -n "#{opt_pkgshare}/config.toml" "$config"
-        fi
-
-      Edit a new config.toml to point [paths] root at a directory on the same
-      APFS volume as your repos and add those repos. Then run `git-strata daemon start`.
-
-      To uninstall when the LaunchAgent still runs the formula's daemon, run
-      `git-strata daemon stop`. If the stop fails or times out, leave the files
-      in place. After the stop succeeds, check the LaunchAgent.
-
-        launchctl print gui/$(id -u)/com.gwd.git-stratad
-
-      Continue only when print explicitly reports that the service could not
-      be found in this domain (exit 113). Remove the plist at
-      ~/Library/LaunchAgents/com.gwd.git-stratad.plist, then run
-      `brew uninstall dickwu/tap/git-strata`.
+      Then check `git-strata --version` and run `npx skills update git-strata -g`.
+      Do not use `brew services` for the daemon.
     EOS
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/git-strata --version")
     assert_match "git-stratad #{version}", shell_output("#{bin}/git-stratad --version")
-    plist = shell_output("#{bin}/git-stratad --print-plist #{opt_bin}/git-stratad")
-    assert_match "<string>com.gwd.git-stratad</string>", plist
-    assert_match "<string>#{opt_bin}/git-stratad</string>", plist
   end
 end

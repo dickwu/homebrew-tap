@@ -19,7 +19,7 @@ Short names in the table work after the tap is added. `git-strata` and `git-stra
 | Package | Type | Description | Product | Source | Install |
 |---------|------|-------------|---------|--------|---------|
 | `ai-web-debugger` | Cask | Observable Electron browser for LLM-driven webpage debugging | [ai-web-debugger.lifefarmer.ca](https://ai-web-debugger.lifefarmer.ca) | [lifefarmer/ai-web-debugger](https://github.com/dickwu/ai-web-debugger) | `brew install --cask ai-web-debugger` |
-| `git-strata-desktop` | Cask | Desktop app for git-strata sessions (macOS arm64; installs the git-strata formula) | [git-strata-desktop.lifefarmer.ca](https://git-strata-desktop.lifefarmer.ca) | [lifefarmer/git-strata](https://github.com/dickwu/git-strata) | `brew install --cask dickwu/tap/git-strata-desktop` |
+| `git-strata-desktop` | Cask | Desktop app for git-strata sessions (macOS arm64; bundles the `git-strata` and `git-stratad` commands and links them onto PATH) | [git-strata-desktop.lifefarmer.ca](https://git-strata-desktop.lifefarmer.ca) | [lifefarmer/git-strata](https://github.com/dickwu/git-strata) | `brew install --cask dickwu/tap/git-strata-desktop` |
 | `piu` | Cask | Native desktop API client — Postman alternative built with Tauri | [piu.lifefarmer.ca](https://piu.lifefarmer.ca) | [lifefarmer/piu](https://github.com/dickwu/piu) | `brew install --cask piu` |
 | `r2` | Cask | Desktop client for managing S3-compatible storage (Cloudflare R2, AWS S3, MinIO, RustFS) | [r2.lifefarmer.ca](https://r2.lifefarmer.ca) | [lifefarmer/r2](https://github.com/dickwu/r2) | `brew install --cask r2` |
 | `realtime-pdf` | Cask | Desktop PDF watcher with saved history and regeneration hooks | [realtime-pdf.lifefarmer.ca](https://realtime-pdf.lifefarmer.ca) | [lifefarmer/realtime-pdf](https://github.com/dickwu/realtime-pdf) | `brew install --cask realtime-pdf` |
@@ -27,7 +27,7 @@ Short names in the table work after the tap is added. `git-strata` and `git-stra
 | `auto-push` | Formula | CLI tool that automates git workflow with AI-generated commit messages | [auto-push.lifefarmer.ca](https://auto-push.lifefarmer.ca) | [lifefarmer/auto-push](https://github.com/dickwu/auto-push) | `brew install auto-push` |
 | `cron-rs-web` | Formula | Web dashboard for cron-rs — single binary with embedded Next.js UI | [cron-rs-web.lifefarmer.ca](https://cron-rs-web.lifefarmer.ca) | [lifefarmer/cron-rs-web](https://github.com/dickwu/cron-rs-web) | `brew install cron-rs-web` |
 | `document-embed` | Formula | PHP extension for screenshot-robust PDF and image TrustMark IDs | [document-embed.lifefarmer.ca](https://document-embed.lifefarmer.ca) | [lifefarmer/document_embed](https://github.com/dickwu/document_embed) | `brew install document-embed` |
-| `git-strata` | Formula | Per-session APFS workspaces over shared git base snapshots (macOS arm64) | [git-strata.lifefarmer.ca](https://git-strata.lifefarmer.ca) | [lifefarmer/git-strata](https://github.com/dickwu/git-strata) | `brew install dickwu/tap/git-strata` |
+| `git-strata` | Formula | **Deprecated, frozen at 0.3.3; do not use for new installs.** Per-session APFS workspaces over shared git base snapshots (macOS arm64) | [git-strata.lifefarmer.ca](https://git-strata.lifefarmer.ca) | [lifefarmer/git-strata](https://github.com/dickwu/git-strata) | Use `brew install --cask dickwu/tap/git-strata-desktop` |
 | `html-pdf` | Formula | PHP extension for Ironpress HTML and Markdown PDF rendering | [html-pdf.lifefarmer.ca](https://html-pdf.lifefarmer.ca) | [lifefarmer/html-pdf](https://github.com/dickwu/html-pdf) | `brew install html-pdf` |
 | `ironguard` | Formula | Modern cross-platform WireGuard implementation in Rust | [ironguard.lifefarmer.ca](https://ironguard.lifefarmer.ca) | [lifefarmer/ironguard](https://github.com/dickwu/ironguard) | `brew install ironguard` |
 | `source-map-php` | Formula | CLI-first PHP code search indexer for Laravel and Hyperf repositories | [source-map-php.lifefarmer.ca](https://source-map-php.lifefarmer.ca) | [lifefarmer/source-map-php](https://github.com/dickwu/source-map-php) | `brew install source-map-php` |
@@ -56,26 +56,27 @@ Formula binaries are installed by Homebrew and do not need `xattr`.
 
 `git-strata` and `git-stratad` provide per-session APFS workspaces. macOS arm64 (Apple silicon) only, macOS 13+, with repos and the data root on one APFS volume.
 
-The daemon is the single LaunchAgent `com.gwd.git-stratad`. Do not use `brew services` for it. Write the plist once with the stable opt path, then start it:
+They now ship only inside the desktop app. Install the cask; it links both commands onto `$(brew --prefix)/bin`:
 
 ```bash
-mkdir -p ~/Library/LaunchAgents
-t=$(mktemp ~/Library/LaunchAgents/.git-stratad.XXXXXX) &&
-  git-stratad --print-plist "$(brew --prefix)/opt/git-strata/bin/git-stratad" > "$t" &&
-  mv "$t" ~/Library/LaunchAgents/com.gwd.git-stratad.plist
-mkdir -p ~/Library/Application\ Support/git-strata
-cp "$(brew --prefix)/share/git-strata/config.toml" ~/Library/Application\ Support/git-strata/
-# edit config.toml ([paths] root on the same APFS volume as your repos), then:
-git-strata daemon start
+brew install --cask dickwu/tap/git-strata-desktop
 ```
 
-After `brew upgrade git-strata`, run `git-strata daemon stop && git-strata daemon start`. Before uninstalling, run `git-strata daemon stop` and remove `~/Library/LaunchAgents/com.gwd.git-stratad.plist`.
+The `git-strata` formula is deprecated and frozen at 0.3.3. It is not updated any more and will be disabled about six months after the deprecation date. If it is still installed, the commands on your PATH stay at 0.3.3 while the app and daemon move on. Once the app's Daemon panel shows that the LaunchAgent `com.gwd.git-stratad` runs the bundled daemon (use **Move the daemon into the app** first if it does not), keep agents idle, leave `~/Library/LaunchAgents/com.gwd.git-stratad.plist` in place and run:
+
+```bash
+brew uninstall dickwu/tap/git-strata
+brew reinstall --cask dickwu/tap/git-strata-desktop
+git-strata --version
+```
+
+Do not use `brew services` for the daemon. A headless install without the app window follows the CLI-only section of the [git-strata README](https://github.com/dickwu/git-strata#cli-only-or-headless-installation).
 
 ### GIT STRATA Desktop
 
-The desktop app drives that same daemon and depends on the `git-strata` formula. macOS arm64 only. Quarantine handling is in the section above.
+The desktop app bundles the daemon and the command-line tools, and the cask links them onto PATH. macOS arm64 only. Quarantine handling is in the section above.
 
-New git-strata releases update both the formula and the cask through git-strata's `homebrew.yml` workflow.
+New git-strata releases update the cask only, through git-strata's `homebrew.yml` workflow. `Formula/git-strata.rb` is frozen.
 
 ### cron-rs-web
 
