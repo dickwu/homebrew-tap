@@ -1,8 +1,8 @@
 class GitStrata < Formula
   desc "Per-session APFS workspaces over shared git base snapshots"
   homepage "https://github.com/dickwu/git-strata"
-  url "https://github.com/dickwu/git-strata/releases/download/v0.3.2/git-strata-0.3.2-aarch64-apple-darwin.tar.gz"
-  sha256 "5d68a6612f22293631a4b5970974ee59c544cd44777916e9a965eb75a102c929"
+  url "https://github.com/dickwu/git-strata/releases/download/v0.3.3/git-strata-0.3.3-aarch64-apple-darwin.tar.gz"
+  sha256 "0236b0e88601a62650e07737aa6e1d1ec3e79a32678f5a2e26cab86b4b0b7ada"
   license any_of: ["MIT", "Apache-2.0"]
 
   livecheck do
