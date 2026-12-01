@@ -1,8 +1,8 @@
 cask "git-strata-desktop" do
-  version "0.3.5"
+  version "0.3.6"
 
   on_arm do
-    sha256 "117f61a77ec10333ee5cb3a7b5e712dc52c94d3cf0b105cf17a63b4aa20d5c2b"
+    sha256 "3402e841274615b796652f3d48fc2b2486c83bf4e514ef14856ed6e6c24e89f4"
 
     url "https://github.com/dickwu/git-strata/releases/download/v#{version}/Git-Strata_#{version}_arm64.dmg"
   end
@@ -68,8 +68,10 @@ cask "git-strata-desktop" do
 
     Use the in-app updater for later releases. Homebrew can still replace the
     app, for example with a greedy upgrade. If it does, follow the app's
-    Restart daemon prompt. A daemon crash before that restart can cause launchd
-    to start the new bundled binary before you confirm the change.
+    Restart daemon prompt so the LaunchAgent is registered for the new binary.
+    A crash or respawn before that restart can make launchd kill the new
+    daemon (a launch constraint still pins the previous build) and remove the
+    job. Open GIT STRATA and start the daemon to register it again.
 
     Once the LaunchAgent runs the bundled daemon, quit GIT STRATA and stop
     the daemon before uninstalling the app.
