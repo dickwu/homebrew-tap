@@ -1,8 +1,8 @@
 cask "git-strata-desktop" do
-  version "0.3.4"
+  version "0.3.5"
 
   on_arm do
-    sha256 "3bacdccf591746f09b1d5f1e68b7ffff56c4260d47382af3ec81f8fa618c8030"
+    sha256 "117f61a77ec10333ee5cb3a7b5e712dc52c94d3cf0b105cf17a63b4aa20d5c2b"
 
     url "https://github.com/dickwu/git-strata/releases/download/v#{version}/Git-Strata_#{version}_arm64.dmg"
   end
