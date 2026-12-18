@@ -1,29 +1,29 @@
 class SubBot < Formula
   desc "Self-hosted Rust agent server with sessions, async tasks and signed webhooks"
   homepage "https://github.com/dickwu/sub-bot"
-  version "0.14.1"
+  version "0.14.3"
 
   on_macos do
     on_arm do
       url "https://github.com/dickwu/sub-bot/releases/download/v#{version}/sub-bot-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "64413cf6283cbc3889c29f95fe974be2a643e80f9019a7cef22e8b8bae5b3fa7"
+      sha256 "ffeb4e85d39e607a003389a18ef9d0423b53f9591d0365934f91c9eda36204b8"
     end
 
     on_intel do
       url "https://github.com/dickwu/sub-bot/releases/download/v#{version}/sub-bot-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "884f6b2b699a184b21fbd0ef43bf05349d6caeda9fe412d3335dfcd9ad6805f0"
+      sha256 "f30c648ea8851a5f893e5b001b1c9cb99d1bce0fee77824feb3e5839ac9be794"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/dickwu/sub-bot/releases/download/v#{version}/sub-bot-v#{version}-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "33071cc43ab12cdf9636c4f4dbaad424e90a7e66298727ef9e41ec636f989e66"
+      sha256 "1b7481e8500f496c3cf0e0cd4eb05cd61addce59b776ea90d46d66f378c52c71"
     end
 
     on_intel do
       url "https://github.com/dickwu/sub-bot/releases/download/v#{version}/sub-bot-v#{version}-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "8d35fd06a4858bd72377e547edd92cc73c64ac5bdababb18bcb88af94d816252"
+      sha256 "574931ee20b88ae9816346a5f3b117a689f15476f10c693d9d7318d2311c2ff4"
     end
   end
 
