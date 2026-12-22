@@ -1,14 +1,14 @@
 cask "realtime-pdf" do
-  version "0.1.16"
+  version "0.1.17"
 
   on_arm do
-    url "https://github.com/dickwu/realtime-pdf/releases/download/v#{version}/Realtime.PDF_0.1.16_aarch64.dmg"
-    sha256 "7ab3a224d9e5413ac4921df40d152ee1f401267e75f5f08adaebbbc3d630615b"
+    url "https://github.com/dickwu/realtime-pdf/releases/download/v#{version}/Realtime.PDF_0.1.17_aarch64.dmg"
+    sha256 "02fb65eb54ab48765fe972f1f3951d23fc608a24424e9447dc52acf91c4e90d0"
   end
 
   on_intel do
-    url "https://github.com/dickwu/realtime-pdf/releases/download/v#{version}/Realtime.PDF_0.1.16_x64.dmg"
-    sha256 "116e950a1bb68f2a103c73f987d67669b832e02aad0cc72b90464b6152b778a2"
+    url "https://github.com/dickwu/realtime-pdf/releases/download/v#{version}/Realtime.PDF_0.1.17_x64.dmg"
+    sha256 "ad2920506e511af06c7c47226a0461001ea6787afa8a58afb98e98665ffb869a"
   end
 
   name "Realtime PDF"
