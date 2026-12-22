@@ -102,4 +102,3 @@ source-map-tauri validate --input /tmp/source-map-tauri
 ### IronGuard
 
 Key generation and bringing a tunnel up (`sudo` for the TUN device) are documented at [ironguard.lifefarmer.ca](https://ironguard.lifefarmer.ca).
-\n\n## Realtime PDF\n\nDesktop PDF watcher with saved history, hook-driven regeneration commands, and a full-window PDF viewer.\n\n```bash\nbrew install --cask realtime-pdf\n```\n\nIf macOS shows a damaged app or quarantine warning, run:\n\n```bash\nsudo xattr -d com.apple.quarantine /Applications/Realtime\\ PDF.app/\n```\n
