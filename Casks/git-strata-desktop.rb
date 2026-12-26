@@ -1,8 +1,8 @@
 cask "git-strata-desktop" do
-  version "0.3.18"
+  version "0.3.19"
 
   on_arm do
-    sha256 "53b085be63a11c7eb9fb1dfb9657bb043936aefcbc3cf920305884c6f56d6409"
+    sha256 "27fbad1e6446161819bee7ccc20ee8373c711fa879597e1597e4bbf1c4481a58"
 
     url "https://github.com/dickwu/git-strata/releases/download/v#{version}/Git-Strata_#{version}_arm64.dmg"
   end
@@ -40,11 +40,6 @@ cask "git-strata-desktop" do
   ]
 
   caveats <<~EOS
-    Unless this release is notarized, macOS blocks the first open: allow it in
-    System Settings > Privacy & Security > Open Anyway.
-    If the app is not listed there, run:
-      sudo xattr -dr com.apple.quarantine "/Applications/GIT STRATA.app"
-
     This app includes the daemon and command-line tools, and this cask links
     git-strata and git-stratad onto your PATH. On a fresh install, open
     GIT STRATA and choose Set up daemon in the Daemon panel.
