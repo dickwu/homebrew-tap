@@ -1,14 +1,14 @@
 cask "realtime-pdf" do
-  version "0.1.17"
+  version "0.1.19"
 
   on_arm do
-    url "https://github.com/dickwu/realtime-pdf/releases/download/v#{version}/Realtime.PDF_0.1.17_aarch64.dmg"
-    sha256 "02fb65eb54ab48765fe972f1f3951d23fc608a24424e9447dc52acf91c4e90d0"
+    url "https://github.com/dickwu/realtime-pdf/releases/download/v#{version}/Realtime.PDF_0.1.19_aarch64.dmg"
+    sha256 "aac62c575c7f41a8a11e4ffe46c5568dd3946a3576d46abd794e75a1fba860ff"
   end
 
   on_intel do
-    url "https://github.com/dickwu/realtime-pdf/releases/download/v#{version}/Realtime.PDF_0.1.17_x64.dmg"
-    sha256 "ad2920506e511af06c7c47226a0461001ea6787afa8a58afb98e98665ffb869a"
+    url "https://github.com/dickwu/realtime-pdf/releases/download/v#{version}/Realtime.PDF_0.1.19_x64.dmg"
+    sha256 "29e065ca86d6c2204d9cda81e3af6248fa444d02000f9fc7429cb1efab458a13"
   end
 
   name "Realtime PDF"
@@ -21,11 +21,6 @@ cask "realtime-pdf" do
   end
 
   app "Realtime PDF.app"
-
-  caveats <<~EOS
-    If macOS shows a "damaged app" or quarantine warning, run:
-      sudo xattr -d com.apple.quarantine /Applications/Realtime\ PDF.app/
-  EOS
 
   zap trash: [
     "~/Library/Application Support/com.gwddeveloper.realtime-pdf",
