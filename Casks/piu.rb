@@ -1,13 +1,13 @@
 cask "piu" do
-  version "0.1.45"
+  version "0.1.47"
 
   on_arm do
     url "https://github.com/dickwu/piu/releases/download/v#{version}/Piu_#{version}_aarch64.dmg"
-    sha256 "9271286607be015314f98d3a81c4934d1681322126df85c29376533b844e25b2"
+    sha256 "203141e816a73d672c249e0044691e07a735dc6c91f5f5d17430fe7dd3fd0115"
   end
   on_intel do
     url "https://github.com/dickwu/piu/releases/download/v#{version}/Piu_#{version}_x64.dmg"
-    sha256 "768eccbd3f258789d7cb13895c38a2015ace344ceed89cd6593111f3c0e298ab"
+    sha256 "e6bb7f1ad16d05dde32878eff56949a8c2d46b9b9919bc4578bae0d883771584"
   end
 
   name "PIU"
@@ -20,11 +20,6 @@ cask "piu" do
   end
 
   app "Piu.app"
-
-  caveats <<~EOS
-    If macOS shows a "damaged app" or quarantine warning, run:
-      sudo xattr -d com.apple.quarantine /Applications/Piu.app
-  EOS
 
   zap trash: [
     "~/Library/Application Support/com.dickwu.piu",
