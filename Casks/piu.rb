@@ -1,13 +1,13 @@
 cask "piu" do
-  version "0.1.48"
+  version "0.1.49"
 
   on_arm do
     url "https://github.com/dickwu/piu/releases/download/v#{version}/Piu_#{version}_aarch64.dmg"
-    sha256 "358c23c48db4eed57f95eca6b2ef15d63e338a33996b905b968dc0d31f2dd48a"
+    sha256 "d526f11e80b1d5051163b8f7dc9f60f7284d02cdf782630f41492ea58de547ca"
   end
   on_intel do
     url "https://github.com/dickwu/piu/releases/download/v#{version}/Piu_#{version}_x64.dmg"
-    sha256 "2adc33093338bfeeeee251252abe9727d01559b402c2cf65b982638a50c44ca9"
+    sha256 "357288221a1be7921ff45c15c85ca858be9974673ebba695d41e116b6e5eaf6a"
   end
 
   name "PIU"
@@ -18,6 +18,8 @@ cask "piu" do
     url :url
     strategy :github_latest
   end
+
+  auto_updates true
 
   app "Piu.app"
 
