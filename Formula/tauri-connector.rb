@@ -1,30 +1,30 @@
 class TauriConnector < Formula
   desc "CLI for deep inspection and interaction with Tauri v2 desktop apps"
   homepage "https://github.com/dickwu/tauri-connector"
-  version "0.18.0"
+  version "0.18.1"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/dickwu/tauri-connector/releases/download/v#{version}/tauri-connector-aarch64-apple-darwin.tar.gz"
-      sha256 "7232556a74fca88115e8d48ad2d20f2b75a8f72bd2f39bd4fff7a8cae40b444f"
+      sha256 "4cd0fd01948769b1ad075841ba0ad7a19a7b1d3c0ceebf12c8b0600324ff6f4b"
     end
 
     on_intel do
       url "https://github.com/dickwu/tauri-connector/releases/download/v#{version}/tauri-connector-x86_64-apple-darwin.tar.gz"
-      sha256 "d2838cff0e0760045e69b56b320531c5cd080bbfe390de0c79bfdb7dd307f464"
+      sha256 "c4b9e631e4f83736f6653076fa8549ff09bb2d4eed979c81f6954bc4839f0dab"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/dickwu/tauri-connector/releases/download/v#{version}/tauri-connector-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "7b9ae55b45e36486d7ae20d6aa7d942887113bc3e6126139f85b559edff1640a"
+      sha256 "3dd4bdcee23b133f2b8459421c3c862d6fed724bf7d3c5bbeae46b00d641d72d"
     end
 
     on_intel do
       url "https://github.com/dickwu/tauri-connector/releases/download/v#{version}/tauri-connector-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "e343360903f4abe468743dd5f3ce47d956eab18217d3548b28a01e262a0ff71c"
+      sha256 "923c54675c15b7560dc508259ab67cca888baab6c71df7a8262ea4d1a7afdc13"
     end
   end
 
