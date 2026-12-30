@@ -1,14 +1,14 @@
 cask "r2" do
-  version "0.3.35"
+  version "0.3.36"
 
   on_arm do
     url "https://github.com/dickwu/r2/releases/download/v#{version}/r2_#{version}_aarch64.dmg"
-    sha256 "3e672b3d3c6c707eb8a9083d5a3d32e6992262dd8f751d580648e6a0e1c9de6b"
+    sha256 "c9a8b26a57419f39399054c8ded49ce80323716827f7c51df170043212791edd"
   end
 
   on_intel do
     url "https://github.com/dickwu/r2/releases/download/v#{version}/r2_#{version}_x64.dmg"
-    sha256 "05b5dd73012023241383b6c69d94dbfbf0b065cca53e3623144ddf6bcd0b4e92"
+    sha256 "6afa7bb9937e47dae995447826610bf3ab5ea64b7b8f2c2964f165d7690c5014"
   end
 
   name "R2 Client"
