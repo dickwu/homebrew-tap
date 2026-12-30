@@ -1,8 +1,8 @@
 cask "git-strata-desktop" do
-  version "0.3.20"
+  version "0.3.21"
 
   on_arm do
-    sha256 "a8cb2353db221c46b5d099335abfd468c83ca199bd5ec9a2a798e086c2637d59"
+    sha256 "ff4b07fea2b33a05ff97c0670caab30ce068a8077e6cfb4c65f42bf896957b53"
 
     url "https://github.com/dickwu/git-strata/releases/download/v#{version}/Git-Strata_#{version}_arm64.dmg"
   end
@@ -59,7 +59,9 @@ cask "git-strata-desktop" do
     window, see the README (CLI-only or headless).
       https://github.com/dickwu/git-strata#readme
 
-    Then check `git-strata --version` and run `npx skills update git-strata -g`.
+    Then check `git-strata --version`. Existing global copies of the git-strata
+    skill update automatically by default. I can check them with
+    `git-strata skill status` or add the shared copy with `git-strata skill install`.
 
     Use the in-app updater for later releases. Homebrew can still replace the
     app, for example with a greedy upgrade. If it does, follow the app's
