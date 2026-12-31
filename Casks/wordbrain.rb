@@ -1,6 +1,6 @@
 cask "wordbrain" do
-  version "0.3.1"
-  sha256 "b68eef0789a68181c49e75bd4b90efb9f19cc947e6a01725565c7818c033ffbb"
+  version "0.3.2"
+  sha256 "d8d5a12f83fb1a1c665750db3ed09f54883ed5978aa0feccba35b7af31a688e9"
 
   url "https://github.com/dickwu/wordbrain/releases/download/v#{version}/WordBrain_#{version}_universal.dmg"
   name "WordBrain"
